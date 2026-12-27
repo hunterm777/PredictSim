@@ -6,13 +6,23 @@ PredictSim replays binary prediction-market order books and simulates how a stra
 
 It contains no API clients, no cloud storage and no data. You bring your own order-book history in a [documented schema](docs/schema.md); PredictSim turns it into honest PnL.
 
+PredictSim is not on PyPI yet, so install it from GitHub. The core needs Python 3.11+ and NumPy:
+
 ```
-pip install predictsim            # core: Python 3.11+ and NumPy
-pip install predictsim[gym]       # + Gymnasium environment
-pip install predictsim[parquet]   # + Parquet loader (pyarrow)
-pip install predictsim[pandas]    # + DataFrame export to pandas
-pip install predictsim[polars]    # + DataFrame export to polars
+pip install "git+https://github.com/hunterm777/PredictSim"
 ```
+
+Optional extras go in brackets, separated by commas:
+
+```
+pip install "predictsim[gym,pandas] @ git+https://github.com/hunterm777/PredictSim"
+```
+
+* `gym`: Gymnasium environment
+* `parquet`: Parquet loader (pyarrow)
+* `pandas`, `polars`: DataFrame export
+
+The examples below read a sample file from this repository, so run them from a clone of it.
 
 ## Quickstart
 
